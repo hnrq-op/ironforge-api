@@ -8,8 +8,8 @@ resources:
     cpu: "25m"
     memory: "96Mi"
   limits:
-    cpu: "500m"
-    memory: "380Mi"
+    cpu: "1000m"
+    memory: "450Mi"
 
 extraEnv:
   PRODUTOS_URI: "http://ironforge-produtos:8080"
