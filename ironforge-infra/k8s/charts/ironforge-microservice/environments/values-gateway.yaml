@@ -9,7 +9,7 @@ resources:
     memory: "96Mi"
   limits:
     cpu: "1000m"
-    memory: "320Mi"
+    memory: "380Mi"
 
 extraEnv:
   PRODUTOS_URI: "http://ironforge-produtos:8080"

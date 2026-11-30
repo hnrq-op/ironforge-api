@@ -10,7 +10,7 @@ service:
   port: 8080
   targetPort: 8080
 
-jvmOptions: "-XX:+UseSerialGC -XX:MaxRAMPercentage=50.0 -XX:MaxMetaspaceSize=96m -Xss256k -XX:+TieredCompilation -XX:TieredStopAtLevel=1"
+jvmOptions: "-XX:+UseSerialGC -XX:MaxRAMPercentage=45.0 -XX:MaxMetaspaceSize=160m -Xss256k -XX:+TieredCompilation -XX:TieredStopAtLevel=1"
 
 resources:
   requests:
