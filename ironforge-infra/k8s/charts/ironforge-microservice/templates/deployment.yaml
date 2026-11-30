@@ -29,7 +29,7 @@ spec:
             - configMapRef:
                 name: {{ include "ironforge-microservice.fullname" . }}-config
             - secretRef:
-            name: {{ include "ironforge-microservice.fullname" . }}-secret
+                name: {{ include "ironforge-microservice.fullname" . }}-secret
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           startupProbe:
