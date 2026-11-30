@@ -9,7 +9,7 @@ resources:
     memory: "96Mi"
   limits:
     cpu: "1000m"
-    memory: "450Mi"
+    memory: "320Mi"
 
 env:
   DB_NAME: "ironforge_faturamento"
@@ -18,4 +18,4 @@ extraEnv:
   KAFKA_CONSUMER_GROUP_ID: "ironforge-faturamento-group"
   MINIO_PUBLIC_URL: "http://api.INGRESS_IP.nip.io"
 
-jvmOptions: "-Djava.awt.headless=true -XX:+UseSerialGC -XX:MaxRAMPercentage=55.0 -Xss256k"
+jvmOptions: "-Djava.awt.headless=true -XX:+UseSerialGC -XX:MaxRAMPercentage=50.0 -XX:MaxMetaspaceSize=96m -Xss256k -XX:+TieredCompilation -XX:TieredStopAtLevel=1"

@@ -103,7 +103,7 @@ jobs:
             echo ">>> Instalando/Atualizando ironforge-${svc}..."
             helm upgrade --install "ironforge-${svc}" "${CHART_DIR}" \
               -f "${CHART_DIR}/environments/values-${svc}.yaml" \
-              --wait --timeout 3m
+              --wait --timeout 6m
           done
 
       - name: Aplicar Ingress, KEDA e ServiceMonitor
