@@ -92,6 +92,7 @@ jobs:
       - name: Injetar o IP público do Ingress nos manifestos
         run: |
           IP="${{ inputs.ingress_ip }}"
+          sed -i "s/INGRESS_IP/${IP}/g" ironforge-infra/k8s/charts/ironforge-microservice/values.yaml
           sed -i "s/INGRESS_IP/${IP}/g" ironforge-infra/k8s/charts/ironforge-microservice/environments/values-gateway.yaml
           sed -i "s/INGRESS_IP/${IP}/g" ironforge-infra/k8s/charts/ironforge-microservice/environments/values-faturamento.yaml
           sed -i "s/INGRESS_IP/${IP}/g" ironforge-infra/k8s/ingress/ironforge-ingress.yaml

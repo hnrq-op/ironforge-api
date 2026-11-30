@@ -28,7 +28,7 @@ env:
   JPA_DDL_AUTO: "update"
   JPA_SHOW_SQL: "false"
   KAFKA_BOOTSTRAP_SERVERS: "10.0.1.4:9092"
-  KEYCLOAK_ISSUER_URI: "http://10.0.1.4:8080/realms/ironforge-realm"
+  KEYCLOAK_ISSUER_URI: "http://api.INGRESS_IP.nip.io/realms/ironforge-realm"
   KEYCLOAK_JWK_SET_URI: "http://10.0.1.4:8080/realms/ironforge-realm/protocol/openid-connect/certs"
   MINIO_ENDPOINT: "http://10.0.1.4:9000"
   MINIO_BUCKET_NAME: "ironforge-faturas"
