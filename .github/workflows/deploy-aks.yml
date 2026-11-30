@@ -110,7 +110,7 @@ jobs:
         run: |
           kubectl apply -f ironforge-infra/k8s/ingress/
           kubectl apply -f ironforge-infra/k8s/keda/
-          kubectl apply -f ironforge-infra/k8s/monitoring/
+          kubectl apply -f ironforge-infra/k8s/monitoring/ironforge-servicemonitor.yaml
 
       - name: Resumo das URLs de acesso
         run: |
