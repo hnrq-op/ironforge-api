@@ -14,8 +14,8 @@ jvmOptions: "-XX:+UseSerialGC -XX:MaxRAMPercentage=55.0 -Xss256k"
 
 resources:
   requests:
-    cpu: "100m"
-    memory: "220Mi"
+    cpu: "25m"
+    memory: "96Mi"
   limits:
     cpu: "500m"
     memory: "350Mi"
