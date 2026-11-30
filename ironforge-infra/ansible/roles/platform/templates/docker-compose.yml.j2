@@ -65,7 +65,7 @@ services:
           memory: 768M
 
   minio:
-    image: minio/minio:latest
+    image: pgsty/silo:latest
     container_name: ironforge-minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
@@ -77,21 +77,27 @@ services:
       MINIO_ROOT_PASSWORD: "{{ minio_root_password }}"
     volumes:
       - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     deploy:
       resources:
         limits:
           memory: 384M
 
   minio-init:
-    image: minio/mc:latest
+    image: pgsty/mc:latest
     container_name: ironforge-minio-init
     depends_on:
-      - minio
+      minio:
+        condition: service_healthy
     entrypoint: >
       /bin/sh -c "
-      until mc alias set local http://minio:9000 {{ minio_root_user }} {{ minio_root_password }}; do sleep 2; done;
-      mc mb --ignore-existing local/{{ minio_bucket_name }};
-      mc anonymous set download local/{{ minio_bucket_name }};
+      mc alias set myminio http://minio:9000 {{ minio_root_user }} {{ minio_root_password }} &&
+      mc mb --ignore-existing myminio/{{ minio_bucket_name }} &&
+      mc anonymous set download myminio/{{ minio_bucket_name }};
       exit 0;
       "
 
