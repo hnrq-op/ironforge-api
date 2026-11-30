@@ -9,7 +9,7 @@ resources:
     memory: "96Mi"
   limits:
     cpu: "1000m"
-    memory: "300Mi"
+    memory: "380Mi"
 
 env:
   DB_NAME: "ironforge_logistica"
